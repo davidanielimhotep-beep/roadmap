@@ -1,0 +1,159 @@
+{
+ "subject": "edpm",
+ "name": "EDPM",
+ "units": [
+  {
+   "name": "Keyboarding and Ergonomics",
+   "topics": [
+    {
+     "id": "edpm-touch-typing-and-speed",
+     "title": "Touch typing and speed",
+     "lesson": [
+      "In touch typing your fingers rest on the home row: A S D F for the left hand and J K L ; for the right. The thumbs rest on the space bar. You find the home row by feeling the small raised marks on F and J.",
+      "Typing speed is measured in words per minute. One word counts as five keystrokes, so divide the characters typed by 5, then divide by the minutes taken."
+     ],
+     "qs": [
+      {
+       "q": "Which keys are the home keys for the left hand?",
+       "o": [
+        "Q W E R",
+        "A S D F",
+        "Z X C V",
+        "J K L ;"
+       ],
+       "a": 1,
+       "why": "The left hand rests on A S D F."
+      },
+      {
+       "q": "Which two keys usually have raised marks to help you find the home row?",
+       "o": [
+        "A and ;",
+        "D and K",
+        "F and J",
+        "S and L"
+       ],
+       "a": 2,
+       "why": "The raised marks are on F and J."
+      },
+      {
+       "q": "Which fingers or digits normally press the space bar?",
+       "o": [
+        "Index fingers",
+        "Little fingers",
+        "Thumbs",
+        "Ring fingers"
+       ],
+       "a": 2,
+       "why": "The thumbs press the space bar."
+      },
+      {
+       "q": "A typist types 300 characters in 2 minutes. What is the speed in words per minute?",
+       "o": [
+        "15",
+        "30",
+        "60",
+        "150"
+       ],
+       "a": 1,
+       "why": "300 / 5 = 60 words, and 60 words in 2 minutes is 30 words per minute."
+      }
+     ],
+     "tip": "Bumps on F and J, thumbs on space."
+    },
+    {
+     "id": "edpm-ergonomics-and-workplace-safety",
+     "title": "Ergonomics and workplace safety",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Word Processing",
+   "topics": [
+    {
+     "id": "edpm-formatting-and-layout",
+     "title": "Formatting and layout",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-business-letters-and-envelopes",
+     "title": "Business letters and envelopes",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-memos-notices-and-agendas",
+     "title": "Memos, notices and agendas",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-minutes-and-reports",
+     "title": "Minutes and reports",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-tables-and-mail-merge",
+     "title": "Tables and mail merge",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Spreadsheets and Data",
+   "topics": [
+    {
+     "id": "edpm-spreadsheet-formulas-and-functions",
+     "title": "Spreadsheet formulas and functions",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-charts-and-graphs",
+     "title": "Charts and graphs",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-databases-and-information-management",
+     "title": "Databases and information management",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Office Practice",
+   "topics": [
+    {
+     "id": "edpm-file-management-and-backups",
+     "title": "File management and backups",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-presentations-and-desktop-publishing",
+     "title": "Presentations and desktop publishing",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-ict-ethics-security-and-copyright",
+     "title": "ICT ethics, security and copyright",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "edpm-office-procedures-and-communication",
+     "title": "Office procedures and communication",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  }
+ ]
+}

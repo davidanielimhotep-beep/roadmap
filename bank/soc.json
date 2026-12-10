@@ -1,0 +1,165 @@
+{
+ "subject": "soc",
+ "name": "Social Studies",
+ "units": [
+  {
+   "name": "Individual, Family and Society",
+   "topics": [
+    {
+     "id": "soc-family-types-roles-and-functions",
+     "title": "Family types, roles and functions",
+     "lesson": [
+      "A nuclear family is two parents and their children. An extended family includes other relatives, such as grandparents, aunts or uncles, living together or very close by. A single-parent family is one parent raising children.",
+      "Families do important jobs for society: they care for and protect children, teach values and norms (socialisation) and provide emotional support."
+     ],
+     "qs": [
+      {
+       "q": "Which family type is made up of two parents and their children?",
+       "o": [
+        "Extended",
+        "Nuclear",
+        "Single-parent",
+        "Blended"
+       ],
+       "a": 1,
+       "why": "That is the definition of a nuclear family."
+      },
+      {
+       "q": "A family where grandparents live in the same household as the parents and children is best described as:",
+       "o": [
+        "Nuclear",
+        "Extended",
+        "Single-parent",
+        "Childless"
+       ],
+       "a": 1,
+       "why": "It includes relatives beyond parents and children, so it is extended."
+      },
+      {
+       "q": "Teaching children the values and norms of society is called:",
+       "o": [
+        "Migration",
+        "Socialisation",
+        "Urbanisation",
+        "Integration"
+       ],
+       "a": 1,
+       "why": "Socialisation is learning the values and norms of your society."
+      },
+      {
+       "q": "A mother raising her two children alone is an example of a:",
+       "o": [
+        "Nuclear family",
+        "Extended family",
+        "Single-parent family",
+        "Reconstituted family"
+       ],
+       "a": 2,
+       "why": "One parent raising children is a single-parent family."
+      }
+     ],
+     "tip": "Nuclear = parents + kids. Extended = more relatives."
+    },
+    {
+     "id": "soc-socialisation-and-agents-of-socialisatio",
+     "title": "Socialisation and agents of socialisation",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-community-and-community-development",
+     "title": "Community and community development",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-culture-identity-and-values",
+     "title": "Culture, identity and values",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Caribbean Society and Governance",
+   "topics": [
+    {
+     "id": "soc-caribbean-heritage-and-cultural-diversit",
+     "title": "Caribbean heritage and cultural diversity",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-government-democracy-and-citizenship",
+     "title": "Government, democracy and citizenship",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-human-rights-and-the-law",
+     "title": "Human rights and the law",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-regional-integration-and-caricom",
+     "title": "Regional integration and CARICOM",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Resources and Development",
+   "topics": [
+    {
+     "id": "soc-natural-resources-and-sustainable-develo",
+     "title": "Natural resources and sustainable development",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-employment-and-human-resources",
+     "title": "Employment and human resources",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-population-migration-and-urbanisation",
+     "title": "Population, migration and urbanisation",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Social Issues",
+   "topics": [
+    {
+     "id": "soc-crime-violence-and-drug-abuse",
+     "title": "Crime, violence and drug abuse",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-poverty-and-inequality",
+     "title": "Poverty and inequality",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-health-issues-and-hiv-aids",
+     "title": "Health issues and HIV/AIDS",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "soc-disaster-management-and-climate-change",
+     "title": "Disaster management and climate change",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  }
+ ]
+}

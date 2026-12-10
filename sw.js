@@ -1,0 +1,4 @@
+var V='rt-v1',F=['./','index.html','bank/math.json','bank/eng.json','bank/edpm.json','bank/soc.json'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(F.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){if(e.request.method!='GET')return;e.respondWith(caches.open(V).then(function(c){return c.match(e.request,{ignoreSearch:true}).then(function(hit){var net=fetch(e.request).then(function(r){if(r&&(r.ok||r.type=='opaque'))c.put(e.request,r.clone());return r}).catch(function(){return hit});return hit||net})}))});

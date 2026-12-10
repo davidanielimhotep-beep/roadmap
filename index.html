@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dave’s Roadmap Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1ff;--panel:#fff;--ink:#1a1233;--mut:#6b6290;--line:#e3dbf5;--sea:#7c3aed;--sun:#ff7a59;--red:#ff3d81;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0920;--panel:#181033;--ink:#f4f1ff;--mut:#9a94c4;--line:#2d2358;--sea:#a78bfa;--sun:#ff9f43;--red:#ff3d81}}
+:root[data-theme="dark"]{--bg:#0d0920;--panel:#181033;--ink:#f4f1ff;--mut:#9a94c4;--line:#2d2358;--sea:#a78bfa;--sun:#ff9f43;--red:#ff3d81}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.1}
+main{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}
+header h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+header p{margin:4px 0 0;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:16px}
+nav button{background:none;border:0;color:var(--mut);font:600 1rem "Source Sans 3",system-ui,sans-serif;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--sun)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+section[hidden]{display:none}
+.hero{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:20px}
+@media(min-width:760px){.hero{grid-template-columns:1.3fr 1fr}}
+.big{background:var(--ink);color:var(--bg);padding:22px;border-radius:6px}
+.big .n{font:800 clamp(3.4rem,12vw,6rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sun)}
+.big .t{font-size:1.1rem}
+.big .s{color:#b7c6d1;font-size:.95rem;margin-top:6px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--sea)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h2{font-size:1.2rem;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.list .d{min-width:74px;font-weight:600;color:var(--sea)}
+.list .x{color:var(--mut);margin-left:auto;white-space:nowrap;font-size:.9rem}
+.two{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.ck:last-child{border:0}
+label.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--sea);flex:none}
+label.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.grow{display:flex;border-bottom:1px solid var(--line);align-items:center}
+.glab{position:sticky;left:0;z-index:2;width:170px;flex:none;background:var(--panel);padding:6px 10px;font-size:.88rem;border-right:1px solid var(--line)}
+.gtrk{position:relative;height:34px;flex:none}
+.gtrk .b{position:absolute;top:6px;height:22px;border-radius:3px;color:#fff;font-size:.78rem;line-height:22px;padding:0 6px;overflow:hidden;white-space:nowrap}
+.gtrk .b.ap{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
+.gtrk .m{position:absolute;top:9px;width:16px;height:16px;transform:rotate(45deg);margin-left:-8px;border:2px solid var(--panel)}
+.gtrk .td{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.gmon{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:.72rem;color:var(--mut);padding:2px 0 0 3px}
+.gmon.y{border-color:var(--mut);color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0;font-size:.9rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.calbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.calbar h2{flex:1;font-size:1.4rem}
+.calbar button,.tbtn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 12px;font:600 .95rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal .h{background:var(--panel);text-align:center;font-weight:600;font-size:.85rem;padding:4px;color:var(--mut)}
+.cal .c{background:var(--panel);min-height:82px;padding:3px;font-size:.78rem;overflow:hidden}
+.cal .c.o{opacity:.45}
+.cal .c.t{outline:3px solid var(--red);outline-offset:-3px}
+.cal .c b{display:block;font-size:.85rem}
+.cal .ch{display:block;color:#fff;border-radius:3px;padding:1px 4px;margin-top:2px;line-height:1.25}
+.cal .dots{display:flex;gap:2px;margin-top:3px}
+.cal .dots i{width:14px;height:4px;border-radius:2px}
+.jobs{width:100%;border-collapse:collapse;font-size:.95rem}
+.jobs th{text-align:left;color:var(--mut);font-weight:600;padding:6px;border-bottom:2px solid var(--line)}
+.jobs td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.jobs select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px}
+.tw{overflow-x:auto}
+.note{color:var(--mut);font-size:.9rem}
+a{color:var(--sea)}
+.sg{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.sg{grid-template-columns:1fr 1fr}}
+.chip{display:inline-block;border-radius:10px;padding:0 8px;font-size:.78rem;border:1px solid var(--line);color:var(--mut);margin-left:6px}
+.chip.g{background:#128a68;border-color:#128a68;color:#fff}
+.chip.w{background:var(--sun);border-color:var(--sun);color:#0e2230}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:8px 14px;font:600 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer;margin:4px 6px 4px 0}
+.btn.s{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.qb{border-top:1px solid var(--line);padding:12px 0}
+.qb label{display:block;padding:4px 6px;border-radius:4px;cursor:pointer}
+.qb label.ok{background:rgba(18,138,104,.25)}
+.qb label.no{background:rgba(214,51,79,.22)}
+.qb p.why{color:var(--mut);margin:6px 0 0}
+.lesson p{margin:8px 0}
+.tip{border-left:4px solid var(--sun);padding:4px 10px;margin:10px 0}
+textarea{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:64px}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+
+
+body{background:radial-gradient(1200px 500px at 85% -10%,rgba(255,61,129,.16),transparent),var(--bg)}
+header h1{background:linear-gradient(90deg,#ff3d81,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{background:linear-gradient(135deg,#ff3d81,#ff9f43);color:#1a0a2e;border-radius:16px}
+.big .n{color:#1a0a2e}.big .s{color:#4a1740}
+.panel{border-radius:14px}
+.bar{height:12px}.bar i{background:linear-gradient(90deg,#ff3d81,#ff9f43)}
+.btn{background:linear-gradient(90deg,#ff3d81,#ff9f43);color:#1a0a2e}
+.btn.s{background:var(--panel);color:var(--ink)}
+select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.hm{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px;margin:8px 0}
+.hm i{border-radius:3px;background:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Roadmap to the next step</h1><p id="sub"></p></div>
+<button class="tbtn" id="theme" type="button">Switch theme</button>
+</header>
+<nav role="tablist" id="tabs"></nav>
+
+<section id="home">
+<div id="bk"></div>
+<div class="hero">
+<div class="big"><div class="n" id="bign">0</div><div class="t" id="bigt"></div><div class="s" id="bigs"></div></div>
+<div class="panel"><h2>Today’s plan</h2><div id="today"></div><button class="tbtn" id="gostudy" type="button" style="margin:10px 0">Start today’s study session</button><div class="bar"><i id="prog"></i></div><div class="note" id="progt"></div></div>
+</div>
+<div class="two">
+<div class="panel"><h2>Coming up</h2><ul class="list" id="up"></ul></div>
+<div class="panel"><h2>Weekly study rhythm</h2><ul class="list" id="wk"></ul><p class="note">Tweak the blocks to fit work and NESC. Sticking to the week matters more than the exact hours.</p></div>
+</div>
+</section>
+
+<section id="study" hidden><p class="note">Loading your study hub…</p></section>
+
+<section id="timeline" hidden>
+<h2>Timeline, Dec 2026 to Dec 2029</h2>
+<p class="note">Striped bars are estimates to confirm. The red line is today. Scroll sideways.</p>
+<div class="legend" id="legend"></div>
+<div class="gwrap" id="gantt"></div>
+<p class="note" id="beyond"></p>
+</section>
+
+<section id="calendar" hidden>
+<div class="calbar"><button type="button" id="pm" aria-label="Previous month">Back</button><h2 id="mt"></h2><button type="button" id="nm" aria-label="Next month">Next</button></div>
+<div class="cal" id="cal"></div>
+<p class="note">Chips are milestones. Colored strips under a date mean a study or work phase is running that day.</p>
+</section>
+
+<section id="jobs" hidden>
+<h2>Job tracker</h2>
+<p class="note">Real postings found in Dec 2026. Most are old or may be closed, so treat them as proof of the role types and check the sites often: <a href="https://www.caribbeanjobs.com/" target="_blank" rel="noopener">caribbeanjobs.com</a>, <a href="https://employtt.gov.tt/" target="_blank" rel="noopener">employtt.gov.tt</a>, <a href="https://careers.digicelgroup.com/" target="_blank" rel="noopener">Digicel careers</a>.</p>
+<div class="tw"><table class="jobs"><thead><tr><th>Role</th><th>Where</th><th>Seen</th><th>Notes</th><th>Status</th></tr></thead><tbody id="jb"></tbody></table></div>
+</section>
+
+<section id="lists" hidden>
+<div class="two">
+<div class="panel"><h2>Verify before you commit</h2><div id="l1"></div></div>
+<div class="panel"><h2>Getting abroad</h2><div id="l2"></div></div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Cert path</h2><div id="l3"></div></div>
+</section>
+</main>
+<script>
+(function(){
+var C={study:'#2f6fd0',nesc:'#128a68',cert:'#c27a0a',job:'#c4357a',uni:'#7a4fc9',move:'#0b8aa6'};
+var L={study:'CSEC study',nesc:'NESC and license',cert:'Certs',job:'Jobs',uni:'COSTAATT',move:'Migration'};
+var B=[
+['nesc','NESC diploma','2026-12-06','2027-09-30',0],
+['nesc','License prep','2027-01-01','2027-06-30',1],
+['study','CSEC foundations','2026-12-07','2027-06-30',0],
+['study','CSEC all four subjects','2027-07-01','2027-12-31',0],
+['study','Past papers','2028-01-01','2028-04-15',0],
+['study','Final push','2028-04-16','2028-05-31',1],
+['cert','CCNA prep','2027-07-01','2028-02-28',1],
+['cert','Cloud entry cert','2028-06-15','2028-08-15',1],
+['cert','Security+','2028-10-01','2029-03-31',1],
+['cert','AZ-104 or AWS SAA','2029-04-01','2029-12-31',1],
+['job','Job hunt, then first IT job','2027-10-01','2029-12-31',0],
+['uni','COSTAATT BSc IT or Networking','2028-09-01','2032-06-30',1],
+['move','Savings and experience build','2027-10-01','2031-12-31',0]
+];
+var M=[
+['2026-12-06','Plan started','study',0],
+['2027-01-15','Confirm CXC deadline and COSTAATT entry rules','study',0],
+['2027-06-30','License target','nesc',1],
+['2027-09-30','NESC diploma finished','nesc',1],
+['2027-10-01','Start applying for IT jobs','job',0],
+['2028-02-28','CCNA exam target','cert',1],
+['2028-05-01','CSEC exams window opens','study',1],
+['2028-08-01','CSEC results expected','study',1],
+['2028-09-01','COSTAATT start, or Jan 2029','uni',1],
+['2031-01-01','Earliest realistic move window opens','move',1]
+];
+var JOBS=[
+['Tier 1 Engineer (Digicel)','Port of Spain','Nov 2025','Helpdesk and ICT tickets'],
+['GNOC Engineer, bilingual (Digicel)','Chaguanas','Dec 2025','Network monitoring, needs Spanish'],
+['ICT Engineer (Digicel)','Port of Spain','May 2026','Network and ICT support'],
+['IT Help Desk Technician (JMMB)','Chaguanas','Jul 2025','Asked for an IT diploma and Spanish'],
+['Desktop Support Tech (Carenet Health)','Port of Spain','2024','Onsite desktop support'],
+['IT Support Technician (Telecoms Authority)','San Juan/Barataria','Apr 2025','Wanted 3 years of experience'],
+['Systems Support Engineer (contract)','Trinidad, oil and gas','Sep 2026','Listing said it closes Jan 2027'],
+['Technical Support Engineer (Fujitsu)','Trinidad','Aug 2026','Check requirements'],
+['Smart-hands technician database','Nationwide','Open list','Contract dispatch work, send CV'],
+['Freelance onsite IT support','Port of Spain','Open','About USD 200 per visit']
+];
+var V=['Exact COSTAATT entry rules and NESC credit exemptions','CXC private-candidate registration deadline for May 2028','GATE rules for part-time and evening programs','Whether the NESC diploma is recognized for Germany','Current Express Entry rules and cutoffs (recheck yearly)','Current UK Skilled Worker thresholds (recheck yearly)'];
+var G=['Savings goal set for visas, flights and proof of funds','Passport valid and up to date','English test plan (check what each country accepts)','Two or more years of real IT work','Decide target country during BSc year two','Optional: start basic German for Germany points'];
+var CP=['CCNA','AZ-900 or AWS Cloud Practitioner','CompTIA Security+','AZ-104 or AWS Solutions Architect Associate'];
+var W=[
+['Sunday','Social Studies, then review this tracker'],
+['Monday','Math'],['Tuesday','English A'],['Wednesday','Math'],['Thursday','EDPM'],['Friday','English A'],['Saturday','Math past papers, then networking labs']
+];
+var S={};
+try{S=JSON.parse(localStorage.getItem('rt')||'{}')}catch(e){}
+S.k=S.k||{};S.j=S.j||{};
+function save(){try{localStorage.setItem('rt',JSON.stringify(S))}catch(e){}}
+function P(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function K(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var T=new Date();T=new Date(T.getFullYear(),T.getMonth(),T.getDate());
+function days(s){return Math.round((P(s)-T)/864e5)}
+function F(s){return P(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function el(id){return document.getElementById(id)}
+var tabs=[['home','Home'],['study','Study'],['timeline','Timeline'],['calendar','Calendar'],['jobs','Jobs'],['lists','Checklists']];
+var nav=el('tabs');
+tabs.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=t[1];b.setAttribute('aria-selected',i==0);b.onclick=function(){show(t[0])};b.dataset.t=t[0];nav.appendChild(b)});
+function show(id){tabs.forEach(function(t){el(t[0]).hidden=t[0]!=id});[].forEach.call(nav.children,function(b){b.setAttribute('aria-selected',b.dataset.t==id)});try{location.hash=id}catch(e){}}
+function checks(box,items,pre){
+items.forEach(function(x,i){var l=document.createElement('label');l.className='ck';var c=document.createElement('input');c.type='checkbox';var key=pre+i;c.checked=!!S.k[key];c.onchange=function(){S.k[key]=c.checked;save()};var s=document.createElement('span');s.textContent=x;l.appendChild(c);l.appendChild(s);box.appendChild(l)})}
+el('sub').textContent='Today is '+T.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+var nesc=days('2027-09-30');
+el('bign').textContent=nesc;
+el('bigt').textContent='days until your NESC diploma is done';
+el('bigs').textContent='Then job applications open on '+F('2027-10-01')+'. CSEC exams are the next big wall, around '+F('2028-05-01')+'.';
+var a=P('2026-12-06'),z=P('2028-05-01'),pr=Math.max(0,Math.min(100,(T-a)/(z-a)*100));
+el('prog').style.width=pr+'%';
+el('progt').textContent=Math.round(pr)+'% of the way to the CSEC exam window ('+days('2028-05-01')+' days left)';
+var wd=T.getDay(),td=el('today');
+checks(td,[W[wd][0]+': '+W[wd][1],'Look at one job posting or cert lesson','Tick off anything finished on the Checklists tab'].map(function(x,i){return x}),'d'+K(T)+'-');
+var up=el('up');
+M.filter(function(m){return days(m[0])>=0}).slice(0,5).forEach(function(m){var li=document.createElement('li');li.innerHTML='<span class="d"></span><span></span><span class="x"></span>';li.children[0].textContent=F(m[0]).replace(/ \d{4}$/,'');li.children[1].textContent=m[1]+(m[3]?' (approx)':'');li.children[2].textContent=days(m[0])+' days';up.appendChild(li)});
+var wk=el('wk');
+[1,2,3,4,5,6,0].forEach(function(i){var li=document.createElement('li');li.innerHTML='<span class="d"></span><span></span>';li.children[0].textContent=W[i][0].slice(0,3);li.children[1].textContent=W[i][1];if(i==wd)li.style.fontWeight='600';wk.appendChild(li)});
+
+var Wd=60,y0=2026,m0=11,N=37;
+function fx(d){var dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return((d.getFullYear()-y0)*12+d.getMonth()-m0+(d.getDate()-1)/dim)*Wd}
+var g=el('gantt'),tw=N*Wd;
+function row(label,fill){var r=document.createElement('div');r.className='grow';var l=document.createElement('div');l.className='glab';l.textContent=label;var t=document.createElement('div');t.className='gtrk';t.style.width=tw+'px';r.appendChild(l);r.appendChild(t);g.appendChild(r);if(fill)fill(t);return t}
+var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+row('Month',function(t){t.style.height='28px';for(var i=0;i<N;i++){var mm=(m0+i)%12,yy=y0+Math.floor((m0+i)/12);var d=document.createElement('div');d.className='gmon'+(mm==0||i==0?' y':'');d.style.left=i*Wd+'px';d.textContent=mn[mm]+(mm==0||i==0?' '+yy:'');t.appendChild(d)}});
+row('Milestones',function(t){M.forEach(function(m){var x=fx(P(m[0]));if(x<0||x>tw)return;var d=document.createElement('div');d.className='m';d.style.left=x+'px';d.style.background=C[m[2]];d.title=F(m[0])+': '+m[1];t.appendChild(d)})});
+B.forEach(function(b){row(b[1],function(t){var s=fx(P(b[2])),e=Math.min(fx(P(b[3])),tw);var d=document.createElement('div');d.className='b'+(b[4]?' ap':'');d.style.left=Math.max(0,s)+'px';d.style.width=Math.max(8,e-Math.max(0,s))+'px';d.style.background=C[b[0]];d.textContent=F(b[2]).replace(/^\d+ /,'')+' to '+F(b[3]).replace(/^\d+ /,'');d.title=b[1]+': '+F(b[2])+' to '+F(b[3]);t.appendChild(d)})});
+var tx=fx(T);[].forEach.call(g.querySelectorAll('.gtrk'),function(t){if(tx>=0&&tx<=tw){var d=document.createElement('div');d.className='td';d.style.left=tx+'px';t.appendChild(d)}});
+var lg=el('legend');Object.keys(L).forEach(function(k){var s=document.createElement('span');s.innerHTML='<i style="background:'+C[k]+'"></i>'+L[k];lg.appendChild(s)});
+el('beyond').textContent='The BSc runs to about Jun 2032 and savings build to 2031. Cut off here at Dec 2029. Diamonds are milestones; hover or tap for details.';
+
+var cy=T.getFullYear(),cm=T.getMonth();
+function cal(){
+var box=el('cal');box.innerHTML='';el('mt').textContent=new Date(cy,cm,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(n){var h=document.createElement('div');h.className='h';h.textContent=n;box.appendChild(h)});
+var first=new Date(cy,cm,1),off=(first.getDay()+6)%7,start=new Date(cy,cm,1-off);
+for(var i=0;i<42;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=K(d);var c=document.createElement('div');c.className='c'+(d.getMonth()!=cm?' o':'')+(k==K(T)?' t':'');var n=document.createElement('b');n.textContent=d.getDate();c.appendChild(n);
+M.forEach(function(m){if(m[0]==k){var s=document.createElement('span');s.className='ch';s.style.background=C[m[2]];s.textContent=m[1];c.appendChild(s)}});
+var dots=document.createElement('div');dots.className='dots';B.forEach(function(b){if(k>=b[2]&&k<=b[3]){var q=document.createElement('i');q.style.background=C[b[0]];q.title=b[1];dots.appendChild(q)}});c.appendChild(dots);box.appendChild(c);if(i>=34&&d.getDate()<8&&d.getMonth()!=cm&&i%7==6)break}}
+el('pm').onclick=function(){cm--;if(cm<0){cm=11;cy--}cal()};
+el('nm').onclick=function(){cm++;if(cm>11){cm=0;cy++}cal()};
+cal();
+
+var jb=el('jb');
+JOBS.forEach(function(j,i){var r=document.createElement('tr');j.forEach(function(x){var d=document.createElement('td');d.textContent=x;r.appendChild(d)});var d=document.createElement('td');var s=document.createElement('select');s.setAttribute('aria-label','Status for '+j[0]);['To check','Applied','Interview','Offer','Closed'].forEach(function(o){var p=document.createElement('option');p.textContent=o;s.appendChild(p)});s.value=S.j[i]||'To check';s.onchange=function(){S.j[i]=s.value;save()};d.appendChild(s);r.appendChild(d);jb.appendChild(r)});
+checks(el('l1'),V,'v');checks(el('l2'),G,'g');checks(el('l3'),CP,'c');
+el('theme').onclick=function(){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark'};
+var h=(location.hash||'').slice(1);if(tabs.some(function(t){return t[0]==h}))show(h);
+})();
+</script>
+
+<script>
+(function(){
+var SUB={},TOP=[],SUBJ=['math','eng','edpm','soc'];
+function addBank(b){var k=b.subject,s=SUB[k]||(SUB[k]={n:b.name,u:[]});b.units.forEach(function(u){var e=s.u.filter(function(x){return x[0]==u.name})[0];if(!e){e=[u.name,[]];s.u.push(e)}u.topics.forEach(function(t){var x=TOP.filter(function(y){return y.id==t.id})[0];if(!x){x={id:t.id,s:k,u:u.name,t:t.title,lesson:[],tip:'',qs:[]};TOP.push(x);e[1].push(t.title)}if(t.lesson&&t.lesson.length)x.lesson=t.lesson;if(t.tip)x.tip=t.tip;x.qs=x.qs.concat((t.qs||[]).filter(function(q){return !x.qs.some(function(z){return z.q==q.q})}))})})}
+var INT=[0,1,2,4,7,14],$=function(i){return document.getElementById(i)};
+function K(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return K(new Date())}
+function addDays(k,n){var d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);return K(d)}
+function wkStart(){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return K(d)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var S;try{S=JSON.parse(localStorage.getItem('study')||'null')}catch(e){}
+if(!S)S={ts:0,t:{},log:{},skips:{},since:{},plan:['soc','math','eng','math','edpm','eng','math'],cfg:{skips:2}};
+var cur=null,busy=false,msg='';
+function save(){S.ts=Date.now();try{localStorage.setItem('study',JSON.stringify(S))}catch(e){}}
+var PRIV=[];try{PRIV=JSON.parse(localStorage.getItem('pbank')||'[]')}catch(e){}
+function dlFile(name,txt){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function pickFile(fn){var i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{fn(JSON.parse(r.result))}catch(e){msg='That file is not valid JSON.';render()}};r.readAsText(f)};i.click()}
+function exportAll(){var rt=null;try{rt=JSON.parse(localStorage.getItem('rt')||'null')}catch(e){}S.bk=Date.now();save();dlFile('roadmap-backup-'+today()+'.json',JSON.stringify({v:1,study:S,rt:rt}));msg='Backup downloaded. Keep it somewhere safe.';render()}
+function importAll(d){if(!d||!d.study||!d.study.t){msg='That does not look like a roadmap backup.';render();return}if(!confirm('Replace the progress on this device with the backup?'))return;S=d.study;S.t=S.t||{};S.log=S.log||{};S.skips=S.skips||{};S.since=S.since||{};S.plan=S.plan||['soc','math','eng','math','edpm','eng','math'];S.cfg=S.cfg||{skips:2};save();if(d.rt)try{localStorage.setItem('rt',JSON.stringify(d.rt))}catch(e){}location.reload()}
+function loadPrivate(d){var a=Array.isArray(d)?d:[d];if(!a.every(function(b){return b&&b.subject&&b.units})){msg='Not a question file. It needs subject and units.';render();return}PRIV=PRIV.concat(a);try{localStorage.setItem('pbank',JSON.stringify(PRIV))}catch(e){msg='That file is too big for this browser.';render();return}location.reload()}
+function needBk(){return Object.keys(S.log).length>0&&(!S.bk||Date.now()-S.bk>6048e5)}
+function nudge(){var n=el('div','panel','Back up your progress. It only lives in this browser. ');n.style.marginBottom='16px';var b=el('button','btn','Export backup');b.onclick=exportAll;n.appendChild(b);return n}
+function ts(id){return S.t[id]||(S.t[id]={st:0,due:'',seen:0,best:0,wk:[]})}
+function todays(){return S.log[today()]||[]}
+function streak(){var n=0,d=today();if(!(S.log[d]||[]).length)d=addDays(d,-1);while((S.log[d]||[]).length){n++;d=addDays(d,-1)}return n}
+function skipsUsed(){return S.skips[wkStart()]||0}
+function pick(sub){var td=today(),L=TOP.filter(function(x){return x.s==sub&&x.qs.length}),done=todays().map(function(e){return e.id});
+var due=L.filter(function(x){var s=S.t[x.id];return s&&s.st>0&&s.due&&s.due<=td&&done.indexOf(x.id)<0}).sort(function(a,b){return S.t[a.id].due<S.t[b.id].due?-1:1});
+if(due.length)return{t:due[0],mode:'review'};
+var nw=L.filter(function(x){return !S.t[x.id]||!S.t[x.id].seen});
+if(nw.length)return{t:nw[0],mode:'learn'};
+return{t:L.slice().sort(function(a,b){return ts(a.id).st-ts(b.id).st})[0]||{id:'none',s:sub,u:'',t:'Questions coming soon',qs:[]},mode:'review'}}
+function dueCount(sub){var td=today();return TOP.filter(function(x){var s=S.t[x.id];return x.s==sub&&s&&s.st>0&&s.due<=td}).length}
+function testPool(sub){return TOP.filter(function(x){var s=S.t[x.id];return x.s==sub&&s&&s.st>0}).sort(function(a,b){return S.t[a.id].st-S.t[b.id].st}).slice(0,4)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(sub,mode,topics){
+if(busy||!topics[0]||topics[0].id=='none'||!topics[0].qs.length){msg='No questions here yet. They arrive with the next question batch.';render();return}
+var qs=[],t0=topics[0],st=ts(t0.id).st;
+if(mode=='test'){var per=Math.max(2,Math.ceil(8/topics.length));topics.forEach(function(t,i){shuf(t.qs).slice(0,per).forEach(function(q){qs.push([i,q])})});qs=shuf(qs).slice(0,8)}
+else shuf(t0.qs).slice(0,6).forEach(function(q){qs.push([0,q])});
+var j={lesson:mode!='test'&&(mode=='learn'||st<=1)?t0.lesson:[],tip:mode=='test'?'':t0.tip,qs:qs.map(function(p){var q=p[1],ord=shuf(q.o.map(function(_,i){return i}));return{t:p[0],q:q.q,o:ord.map(function(i){return q.o[i]}),a:ord.indexOf(q.a),why:q.why}})};
+cur={sub:sub,mode:mode,topics:topics,j:j,ans:[],graded:false};msg='';render()}
+function applyResult(t,pct,wrong,mode){var s=ts(t.id);s.seen++;s.best=Math.max(s.best,Math.round(pct));
+if(pct>=80)s.st=Math.min(5,s.st+1);else if(pct>=50)s.st=Math.max(1,s.st);else s.st=Math.max(1,s.st-1);
+s.due=addDays(today(),pct>=80?INT[s.st]:1);
+s.wk=s.wk.concat(wrong.map(function(w){return String(w).slice(0,110)})).slice(-3)}
+function grade(){var qs=cur.j.qs,per={},wr={};
+qs.forEach(function(q,i){var t=q.t|0,c=cur.ans[i]===q.a;per[t]=per[t]||[0,0];per[t][1]++;if(c)per[t][0]++;else{(wr[t]=wr[t]||[]).push(q.q)}});
+var tot=0,ok=0;
+cur.topics.forEach(function(t,i){if(!per[i])return;var pct=per[i][0]/per[i][1]*100;ok+=per[i][0];tot+=per[i][1];applyResult(t,pct,wr[i]||[],cur.mode)});
+var pct=Math.round(ok/Math.max(1,tot)*100),td=today();
+S.log[td]=(S.log[td]||[]).concat([{k:'study',s:cur.sub,id:cur.topics[0].id,t:cur.mode=='test'?'Test: '+SUB[cur.sub].n:cur.topics[0].t,p:pct,m:cur.mode}]);
+S.since[cur.sub]=cur.mode=='test'?0:(S.since[cur.sub]||0)+1;
+cur.graded=true;cur.pct=pct;save();render()}
+function skip(){if(skipsUsed()>=S.cfg.skips)return;S.skips[wkStart()]=skipsUsed()+1;var td=today();S.log[td]=(S.log[td]||[]).concat([{k:'skip',s:S.plan[new Date().getDay()],t:'Rest day',p:0,m:'skip'}]);save();render()}
+function exportWidget(){
+var td=today(),sub=S.plan[new Date().getDay()],pk=pick(sub),due=0,days=[],sk=[],n=0,sum=0,i;
+TOP.forEach(function(x){var s=S.t[x.id];if(s&&s.st>0&&s.due&&s.due<=td)due++});
+for(i=0;i<120;i++){var k=addDays(td,-i),L=S.log[k]||[];if(L.some(function(e){return e.k=='study'}))days.push(k);else if(L.some(function(e){return e.k=='skip'}))sk.push(k)}
+var ws=wkStart();for(i=0;i<7;i++){(S.log[addDays(ws,i)]||[]).forEach(function(e){if(e.k=='study'){n++;sum+=e.p}})}
+var weak=TOP.filter(function(x){var s=S.t[x.id];return s&&s.seen&&(s.best<70||(s.st<=1&&s.wk.length))}).slice(0,3).map(function(x){return x.t});
+var out={updated:new Date().toISOString(),date:td,subject:SUB[sub].n,topic:pk.t.t,mode:pk.mode,due:due,days:days,skips:sk,week:n,avg:n?Math.round(sum/n):0,weak:weak};
+dlFile('study-sync.json',JSON.stringify(out));msg='Downloaded study-sync.json. The widget picks it up from Downloads within a few seconds.';
+render()}
+function sessView(box){var c=cur,j=c.j,card=el('div','panel');card.style.marginTop='16px';
+card.appendChild(el('h2',null,(c.mode=='test'?'Test: ':'')+(c.mode=='test'?SUB[c.sub].n:c.topics[0].t)));
+var ch=el('span','chip',c.mode);card.firstChild.appendChild(ch);
+if(j.lesson&&j.lesson.length){var ls=el('div','lesson');j.lesson.forEach(function(p){ls.appendChild(el('p',null,p))});card.appendChild(ls);if(j.tip)card.appendChild(el('div','tip','Memory trick: '+j.tip))}
+j.qs.forEach(function(q,i){var b=el('div','qb');b.appendChild(el('strong',null,(i+1)+'. '+q.q));
+q.o.forEach(function(o,k){var l=el('label');var r=document.createElement('input');r.type='radio';r.name='q'+i;r.disabled=c.graded;r.checked=c.ans[i]===k;r.onchange=function(){c.ans[i]=k;render(true)};l.appendChild(r);l.appendChild(document.createTextNode(' '+o));
+if(c.graded){if(k==q.a)l.className='ok';else if(c.ans[i]===k)l.className='no'}b.appendChild(l)});
+if(c.graded)b.appendChild(el('p','why',q.why||''));card.appendChild(b)});
+if(!c.graded){var n=Object.keys(c.ans).length,sb=el('button','btn','Submit answers ('+n+'/'+j.qs.length+')');sb.disabled=n<j.qs.length;sb.onclick=grade;card.appendChild(sb)}
+else{card.appendChild(el('h2',null,'You got '+c.pct+'%'));
+card.appendChild(el('p','note',c.pct>=80?'Locked in. Each topic comes back later at a bigger gap to test your memory.':c.pct>=50?'Close. It comes back tomorrow from a fresh angle.':'No stress. It comes back tomorrow and we go slower.'));
+var d=el('button','btn','Finish');d.onclick=function(){cur=null;render()};card.appendChild(d)}
+box.appendChild(card)}
+
+function extras(root){
+var td=today(),dl=Math.max(1,Math.round((new Date('2028-05-01T00:00:00')-new Date(td+'T00:00:00'))/864e5)),need=0,cnt=0;
+TOP.forEach(function(x){need+=Math.max(0,4-(S.t[x.id]||{st:0}).st)});
+for(var i=1;i<=28;i++){(S.log[addDays(td,-i)]||[]).forEach(function(e){if(e.k=='study')cnt++})}
+var avg=cnt/4,pw=need/(dl/7),g=el('div','sg');g.style.marginTop='16px';
+var a=el('div','panel');a.appendChild(el('h2',null,'Pace to the exam'));
+a.appendChild(el('p',null,'About '+dl+' days ('+Math.round(dl/7)+' weeks) until the May 2028 exams.'));
+a.appendChild(el('p',null,'To master every topic you need about '+Math.max(1,Math.ceil(pw))+' sessions a week. Your last 4 weeks averaged '+avg.toFixed(1)+'.'));
+var ok=avg>=pw,ch=el('span','chip '+(ok?'g':'w'),cnt==0&&need>0?'start whenever you’re ready':ok?'on track':'behind pace');a.appendChild(ch);g.appendChild(a);
+var h=el('div','panel');h.appendChild(el('h2',null,'Last 12 weeks'));var hm=el('div','hm'),st=addDays(wkStart(),-77);
+for(var d=0;d<84;d++){var k=addDays(st,d),L=S.log[k]||[],c=document.createElement('i'),n=L.filter(function(e){return e.k=='study'}).length;
+if(k>td)c.style.opacity='.25';else if(n)c.style.background='rgba(255,61,129,'+Math.min(1,.4+.2*n)+')';else if(L.length)c.style.background='rgba(255,159,67,.45)';c.title=k+': '+(n?n+' session(s)':L.length?'rest day':'nothing');hm.appendChild(c)}
+h.appendChild(hm);h.appendChild(el('p','note','Pink = studied, orange = planned rest day.'));g.appendChild(h);
+var w=el('div','panel');w.appendChild(el('h2',null,'Fix these first'));
+var wk=TOP.filter(function(x){var s=S.t[x.id];return s&&s.seen&&(s.best<70||(s.st<=1&&s.wk.length))}).slice(0,5);
+if(!wk.length)w.appendChild(el('p','note','Nothing weak yet. Weak topics show up here after a few sessions.'));
+wk.forEach(function(x){var r=el('div',null,x.t),b=el('button','btn s','Study');b.style.cssText='padding:1px 8px;font-size:.8rem;margin-left:8px';b.disabled=busy||!!cur;b.onclick=function(){start(x.s,'review',[x])};r.appendChild(b);w.appendChild(r)});g.appendChild(w);
+var pl=el('div','panel');pl.appendChild(el('h2',null,'Your weekly plan'));
+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(dn,i){var r=el('div',null,dn+'  '),sl=document.createElement('select');Object.keys(SUB).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SUB[k].n;sl.appendChild(o)});sl.value=S.plan[i];sl.onchange=function(){S.plan[i]=sl.value;save();render()};r.appendChild(sl);pl.appendChild(r)});
+var r2=el('div',null,'Skips allowed per week  '),s2=document.createElement('select');[1,2,3,4].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s2.appendChild(o)});s2.value=S.cfg.skips;s2.onchange=function(){S.cfg.skips=+s2.value;save();render()};r2.appendChild(s2);pl.appendChild(r2);g.appendChild(pl);root.appendChild(g)}
+function render(keep){var root=$('study');if(!root)return;var y=window.scrollY;root.innerHTML='';var bk=$('bk');if(bk){bk.innerHTML='';if(needBk()){bk.appendChild(nudge());root.appendChild(nudge())}}
+var td=today(),sub=S.plan[new Date().getDay()],pk=pick(sub),doneToday=todays().length>0;
+var t=el('div','panel');t.appendChild(el('h2',null,'Today: '+SUB[sub].n));
+t.appendChild(el('p',null,(pk.mode=='review'?'Review due: ':'New topic: ')+pk.t.t));
+var tl=todays();if(tl.length){var e=tl[tl.length-1];t.appendChild(el('p','note',e.k=='skip'?'You marked today as a rest day.':'Done today: '+e.t+' ('+e.p+'%). Nice.'))}
+var b1=el('button','btn',doneToday?'Study another topic':'Start today’s session');b1.disabled=busy||!!cur;b1.onclick=function(){start(sub,pk.mode,[pk.t])};t.appendChild(b1);
+var left=S.cfg.skips-skipsUsed(),b2=el('button','btn s','Skip today ('+Math.max(0,left)+' left this week)');b2.disabled=left<=0||doneToday||busy;b2.onclick=skip;t.appendChild(b2);
+var sw=el('div','note','Or study: ');Object.keys(SUB).forEach(function(k){if(k==sub)return;var x=el('button','btn s',SUB[k].n);x.disabled=busy||!!cur;x.onclick=function(){var p=pick(k);start(k,p.mode,[p.t])};sw.appendChild(x)});t.appendChild(sw);
+var ws=wkStart(),n=0,sum=0,c=0;for(var i=0;i<7;i++){(S.log[addDays(ws,i)]||[]).forEach(function(e){if(e.k=='study'){n++;sum+=e.p;c++}})}
+t.appendChild(el('p','note','Streak '+streak()+' days. This week: '+n+' sessions'+(c?', average '+Math.round(sum/c)+'%':'')+'.'));
+var xb=el('button','btn s','Sync to desktop widget');xb.disabled=busy;xb.onclick=exportWidget;t.appendChild(xb);
+if(msg)t.appendChild(el('p','note',msg));root.appendChild(t);
+if(cur)sessView(root);extras(root);
+var g=el('div','sg');g.style.marginTop='16px';
+Object.keys(SUB).forEach(function(k){var L=TOP.filter(function(x){return x.s==k}),sm=0,st=0,mst=0;L.forEach(function(x){var s=S.t[x.id];if(s){sm+=s.st;if(s.seen)st++;if(s.st>=4)mst++}});
+var p=el('div','panel');p.appendChild(el('h2',null,SUB[k].n));var bar=el('div','bar'),i=document.createElement('i');i.style.width=Math.round(sm/(5*L.length)*100)+'%';bar.appendChild(i);p.appendChild(bar);
+p.appendChild(el('p','note',mst+' mastered · '+st+'/'+L.length+' started · '+dueCount(k)+' reviews due'));
+var pool=testPool(k),tb=el('button','btn s','Test me'+((S.since[k]||0)>=4?' (ready)':''));tb.disabled=pool.length<2||busy||!!cur;tb.onclick=function(){start(k,'test',pool)};p.appendChild(tb);
+var dt=el('details'),sy=el('summary',null,'All topics');dt.appendChild(sy);
+SUB[k].u.forEach(function(u){dt.appendChild(el('p','note',u[0]));L.filter(function(x){return x.u==u[0]}).forEach(function(x){var s=S.t[x.id],r=el('div',null,x.t);var ch=el('span','chip'+(s&&s.st>=4?' g':s&&s.due&&s.due<=td?' w':''),!x.qs.length?'soon':!s||!s.seen?'new':s.st>=4?'mastered':s.due<=td?'due now':'next '+s.due);r.appendChild(ch);var sb2=el('button','btn s','Study');sb2.style.cssText='padding:1px 8px;font-size:.8rem;margin-left:8px';sb2.disabled=busy||!!cur||!x.qs.length;sb2.onclick=function(){start(k,s&&s.seen?'review':'learn',[x])};r.appendChild(sb2);dt.appendChild(r)})});
+p.appendChild(dt);g.appendChild(p)});root.appendChild(g);
+var a=el('div','panel');a.style.marginTop='16px';a.appendChild(el('h2',null,'Your data'));
+a.appendChild(el('p','note','Progress lives in this browser only.'+(S.bk?' Last backup: '+new Date(S.bk).toLocaleDateString('en-GB')+'.':' No backup yet.')));
+[['Export backup',exportAll],['Import backup',function(){pickFile(importAll)}],['Load private question file',function(){pickFile(loadPrivate)}]].forEach(function(p){var b=el('button','btn s',p[0]);b.onclick=p[1];a.appendChild(b)});
+if(PRIV.length){var cb=el('button','btn s','Remove private questions');cb.onclick=function(){try{localStorage.removeItem('pbank')}catch(e){}location.reload()};a.appendChild(cb);a.appendChild(el('p','note','Private question files loaded: '+PRIV.length+'. They stay on this device only.'))}
+root.appendChild(a);window.scrollTo(0,y)}
+$('gostudy')&&($('gostudy').onclick=function(){var b=[].filter.call(document.querySelectorAll('nav button'),function(x){return x.dataset.t=='study'})[0];if(b)b.click()});
+Promise.all(SUBJ.map(function(k){return fetch('bank/'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()})})).then(function(a){a.forEach(addBank)}).catch(function(){msg='Could not load the question bank. Open the site over the web, not as a file.'}).then(function(){PRIV.forEach(function(b){try{addBank(b)}catch(e){}});if(!TOP.length){$('study').textContent=msg;return}render()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

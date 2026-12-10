@@ -1,0 +1,153 @@
+{
+ "subject": "eng",
+ "name": "English A",
+ "units": [
+  {
+   "name": "Reading",
+   "topics": [
+    {
+     "id": "eng-comprehension-and-inference",
+     "title": "Comprehension and inference",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-vocabulary-in-context",
+     "title": "Vocabulary in context",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Writing Skills",
+   "topics": [
+    {
+     "id": "eng-summary-writing",
+     "title": "Summary writing",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-narrative-and-descriptive-writing",
+     "title": "Narrative and descriptive writing",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-argumentative-and-expository-writing",
+     "title": "Argumentative and expository writing",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-letters-reports-and-speeches",
+     "title": "Letters, reports and speeches",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Language",
+   "topics": [
+    {
+     "id": "eng-subject-verb-agreement-and-tenses",
+     "title": "Subject-verb agreement and tenses",
+     "lesson": [
+      "The verb must agree with its subject, not with the words that come between them. Words like each, every, everyone and news take a singular verb.",
+      "In sentences starting with There, find the real subject after the verb: There were many reasons (plural subject, plural verb). The past perfect (had + past participle) shows an action finished before another past action."
+     ],
+     "qs": [
+      {
+       "q": "Choose the correct word: Each of the students ___ a textbook.",
+       "o": [
+        "have",
+        "has",
+        "are having",
+        "were having"
+       ],
+       "a": 1,
+       "why": "Each is singular, so it takes has."
+      },
+      {
+       "q": "Choose the correct word: The news ___ shocking.",
+       "o": [
+        "were",
+        "was",
+        "are",
+        "have been"
+       ],
+       "a": 1,
+       "why": "News is treated as singular, so it takes was."
+      },
+      {
+       "q": "Choose the correct word: There ___ many reasons for the delay.",
+       "o": [
+        "was",
+        "is",
+        "were",
+        "has"
+       ],
+       "a": 2,
+       "why": "The real subject, reasons, is plural, so the verb is were."
+      },
+      {
+       "q": "Choose the correct form: By the time we arrived, the film ___.",
+       "o": [
+        "has started",
+        "had started",
+        "starts",
+        "was start"
+       ],
+       "a": 1,
+       "why": "The film started before we arrived, so use the past perfect: had started."
+      }
+     ],
+     "tip": "Find the real subject first, then match the verb."
+    },
+    {
+     "id": "eng-pronouns-adjectives-and-adverbs",
+     "title": "Pronouns, adjectives and adverbs",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-sentence-structure-and-punctuation",
+     "title": "Sentence structure and punctuation",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-standard-english-vs-creole",
+     "title": "Standard English vs Creole",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-spelling-and-proofreading",
+     "title": "Spelling and proofreading",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Literary Devices",
+   "topics": [
+    {
+     "id": "eng-figurative-language",
+     "title": "Figurative language",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "eng-tone-mood-and-purpose",
+     "title": "Tone, mood and purpose",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  }
+ ]
+}

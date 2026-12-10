@@ -1,0 +1,280 @@
+{
+ "subject": "math",
+ "name": "Mathematics",
+ "units": [
+  {
+   "name": "Number and Computation",
+   "topics": [
+    {
+     "id": "math-sets-of-numbers-and-number-systems",
+     "title": "Sets of numbers and number systems",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-fractions-decimals-and-percentages",
+     "title": "Fractions, decimals and percentages",
+     "lesson": [
+      "A fraction, a decimal and a percentage can all describe the same amount. To go from a fraction to a decimal, divide the top by the bottom. To go from a decimal to a percentage, multiply by 100.",
+      "For percentage change use: change divided by the original, times 100. Always divide by the starting amount, not the new one."
+     ],
+     "qs": [
+      {
+       "q": "Express 3/8 as a decimal.",
+       "o": [
+        "0.375",
+        "0.38",
+        "0.425",
+        "0.83"
+       ],
+       "a": 0,
+       "why": "3 divided by 8 is 0.375."
+      },
+      {
+       "q": "Write 0.6 as a fraction in its lowest terms.",
+       "o": [
+        "6/5",
+        "3/5",
+        "2/3",
+        "1/6"
+       ],
+       "a": 1,
+       "why": "0.6 is 6/10, and dividing top and bottom by 2 gives 3/5."
+      },
+      {
+       "q": "What is 15% of 240?",
+       "o": [
+        "24",
+        "30",
+        "36",
+        "40"
+       ],
+       "a": 2,
+       "why": "0.15 x 240 = 36."
+      },
+      {
+       "q": "A price rises from $80 to $100. What is the percentage increase?",
+       "o": [
+        "20%",
+        "25%",
+        "80%",
+        "125%"
+       ],
+       "a": 1,
+       "why": "The change is 20, and 20/80 x 100 = 25%."
+      }
+     ],
+     "tip": "Percentage change: always over the ORIGINAL."
+    },
+    {
+     "id": "math-ratio-rate-and-proportion",
+     "title": "Ratio, rate and proportion",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-indices-and-standard-form",
+     "title": "Indices and standard form",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-number-bases",
+     "title": "Number bases",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Consumer Arithmetic",
+   "topics": [
+    {
+     "id": "math-profit-loss-and-discount",
+     "title": "Profit, loss and discount",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-simple-and-compound-interest",
+     "title": "Simple and compound interest",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-taxes-hire-purchase-and-currency-exchang",
+     "title": "Taxes, hire purchase and currency exchange",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Sets",
+   "topics": [
+    {
+     "id": "math-set-notation-and-venn-diagrams",
+     "title": "Set notation and Venn diagrams",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-set-word-problems",
+     "title": "Set word problems",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Measurement",
+   "topics": [
+    {
+     "id": "math-perimeter-and-area",
+     "title": "Perimeter and area",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-volume-and-surface-area",
+     "title": "Volume and surface area",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-time-speed-and-units",
+     "title": "Time, speed and units",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Statistics",
+   "topics": [
+    {
+     "id": "math-charts-and-data-presentation",
+     "title": "Charts and data presentation",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-mean-median-and-mode",
+     "title": "Mean, median and mode",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-probability",
+     "title": "Probability",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Algebra",
+   "topics": [
+    {
+     "id": "math-algebraic-expressions",
+     "title": "Algebraic expressions",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-linear-equations-and-inequalities",
+     "title": "Linear equations and inequalities",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-simultaneous-equations",
+     "title": "Simultaneous equations",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-factorising-and-quadratics",
+     "title": "Factorising and quadratics",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-variation",
+     "title": "Variation",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Relations and Graphs",
+   "topics": [
+    {
+     "id": "math-functions-and-notation",
+     "title": "Functions and notation",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-straight-line-graphs",
+     "title": "Straight line graphs",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-quadratic-graphs",
+     "title": "Quadratic graphs",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Geometry and Trigonometry",
+   "topics": [
+    {
+     "id": "math-angles-lines-and-polygons",
+     "title": "Angles, lines and polygons",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-circle-theorems",
+     "title": "Circle theorems",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-pythagoras-and-trigonometry",
+     "title": "Pythagoras and trigonometry",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-transformations-and-congruence",
+     "title": "Transformations and congruence",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  },
+  {
+   "name": "Vectors and Matrices",
+   "topics": [
+    {
+     "id": "math-vectors",
+     "title": "Vectors",
+     "lesson": [],
+     "qs": []
+    },
+    {
+     "id": "math-matrices",
+     "title": "Matrices",
+     "lesson": [],
+     "qs": []
+    }
+   ]
+  }
+ ]
+}
